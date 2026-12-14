@@ -114,6 +114,15 @@ Open an [issue](https://github.com/Polestar-Guides/polestar-arcade/issues), or t
 
 The addon is this repository's root: `Polestar_Arcade.toc`, the Freedoom engine in `src/` with its data in `data/`, `maps/`, `tex/` and `snd/`, and the other games in `games/`. Polestar includes this repository as a submodule at `addon/Polestar_Arcade`, so Polestar's own tests run the games against the Polestar they ship with.
 
+- **Adding a game:** put it in its own folder under `games/`, list its files in the TOC, and have it hand Polestar its functions as it loads: `Polestar.Arcade.Register("<id>", { Open = ..., Close = ..., IsOpen = ... })` (`Close(saveAndPause)` returns whether it saved). Then add its id to `## X-Polestar-Games` and give it a line of its own:
+
+  ```
+  ## X-Polestar-Games: freedoom, skyjewels, tetris, mygame
+  ## X-Polestar-Game-mygame: My Game; author=Your Name; command=mygame; gamepad
+  ## X-Polestar-Game-mygame-deDE: Mein Spiel
+  ```
+
+  The name comes first, then `author=`, `command=` (the game opens with `/polestar <command>`; its id when left out) and `gamepad` only if it plays with a gamepad. A line with a locale after the id (`-deDE`, `-frFR`, …) gives the name in that language. Polestar reads these lines before this addon loads, so the game shows on the flight card, in Polestar's settings and in the guide menu with no change to Polestar itself. The list's order is the picker's order. Polestar versions before this feature ignore the lines and offer only the three games they know.
 - **Checks:** every push runs `luac5.1 -p` on all Lua files, checks that every file the TOC lists exists, and test-builds the zip (`.github/workflows/ci.yml`).
 - **Releases:** set `## Version` in the TOC, add that version's section to `CHANGELOG.md`, and push the tag `v<version>`. `.github/workflows/release.yml` builds `Polestar_Arcade-<version>.zip` with its `SHA256SUMS` and publishes the GitHub release. It also uploads to CurseForge when the `CF_API_TOKEN` secret and the `CF_PROJECT_ID` variable are set.
 - **Rebuilding Freedoom's assets** is only needed to change the levels. Everything the game needs is committed. The Python scripts in `tools/` (`build_assets.py`, then `subset.py`) turn Freedoom Phase 1's `freedoom1.wad` (0.13.0) and id Software's `linuxdoom-1.10` tables into `data/`, `maps/`, `tex/` and `snd/`.

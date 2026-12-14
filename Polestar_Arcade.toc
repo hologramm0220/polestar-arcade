@@ -28,6 +28,10 @@
 ## SavedVariables: Polestar_ArcadeDB, Polestar_TetrisDB
 ## X-License: GPL-2.0-or-later (Freedoom Arcade, with petllama's permission); BSD-3-Clause (Freedoom's data, FREEDOOM-COPYING.txt); GPL-3.0-only (Sky Jewels, games/skyjewels/CREDITS.md; Tetris, games/tetris/LICENSE)
 ## X-Website: https://github.com/Polestar-Guides/polestar-arcade
+## X-Polestar-Games: freedoom, skyjewels, tetris
+## X-Polestar-Game-freedoom: Freedoom Arcade; author=petllama; command=arcade
+## X-Polestar-Game-skyjewels: Sky Jewels; author=RikyZ90; command=jewels
+## X-Polestar-Game-tetris: Tetris; author=beemerwt; command=tetris; gamepad
 
 src\core.lua
 data\info.lua
